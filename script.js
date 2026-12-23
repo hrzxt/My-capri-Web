@@ -130,13 +130,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Validasi Form Kontak
+  // Validasi & Kirim Form Kontak via FormSubmit
   const contactForm = document.getElementById("contact-form");
-  contactForm?.addEventListener("submit", (e) => {
+  contactForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = document.getElementById("name").value.trim();
     const email = document.getElementById("email").value.trim();
     const message = document.getElementById("message").value.trim();
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
 
     if (!name || !email || !message) {
       showToast("Mohon lengkapi semua kolom terlebih dahulu.");
@@ -148,8 +149,38 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    showToast(`Terima kasih, ${name}! Pesan Anda sudah dikirim.`);
-    contactForm.reset();
+    const originalText = submitBtn ? submitBtn.textContent : "Kirim Pesan";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Mengirim...";
+    }
+
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/haikalarifin.hardcore@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: `Pesan Portfolio dari ${name}`
+        })
+      });
+
+      if (!res.ok) throw new Error("Gagal mengirim");
+      showToast(`Terima kasih, ${name}! Pesan Anda sudah dikirim ke email Haikal.`);
+      contactForm.reset();
+    } catch {
+      showToast("Gagal mengirim pesan. Silakan coba lagi atau kirim langsung ke email.");
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    }
   });
 
   // Karakter Pendamping Capri (Diam di pojok kanan bawah)
