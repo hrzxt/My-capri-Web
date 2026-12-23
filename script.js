@@ -130,56 +130,29 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Validasi & Kirim Form Kontak via FormSubmit
+  // Validasi Form Kontak sebelum submit ke FormSubmit
   const contactForm = document.getElementById("contact-form");
-  contactForm?.addEventListener("submit", async (e) => {
-    e.preventDefault();
+  contactForm?.addEventListener("submit", (e) => {
     const name = document.getElementById("name").value.trim();
     const email = document.getElementById("email").value.trim();
     const message = document.getElementById("message").value.trim();
-    const submitBtn = contactForm.querySelector('button[type="submit"]');
 
     if (!name || !email || !message) {
+      e.preventDefault();
       showToast("Mohon lengkapi semua kolom terlebih dahulu.");
       return;
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      e.preventDefault();
       showToast("Format email tidak valid.");
       return;
     }
 
-    const originalText = submitBtn ? submitBtn.textContent : "Kirim Pesan";
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = "Mengirim...";
-    }
-
-    try {
-      const res = await fetch("https://formsubmit.co/ajax/haikalarifin.hardcore@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          message,
-          _subject: `Pesan Portfolio dari ${name}`
-        })
-      });
-
-      if (!res.ok) throw new Error("Gagal mengirim");
-      showToast(`Terima kasih, ${name}! Pesan Anda sudah dikirim ke email Haikal.`);
-      contactForm.reset();
-    } catch {
-      showToast("Gagal mengirim pesan. Silakan coba lagi atau kirim langsung ke email.");
-    } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalText;
-      }
     }
   });
 

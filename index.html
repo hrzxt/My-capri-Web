@@ -373,18 +373,21 @@
         <div class="col-lg-7">
           <div class="card">
             <div class="card-body p-4">
-              <form id="contact-form" novalidate>
+              <form id="contact-form" action="https://formsubmit.co/haikalarifin.hardcore@gmail.com" method="POST" novalidate>
+                <input type="hidden" name="_subject" value="Pesan Baru dari Portfolio Haikal" />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_next" value="https://hrzxt.github.io/My-capri-Web/#contact" />
                 <div class="mb-3">
                   <label for="name" class="form-label">Nama</label>
-                  <input type="text" class="form-control" id="name" placeholder="Nama lengkap Anda" required />
+                  <input type="text" class="form-control" id="name" name="name" placeholder="Nama lengkap Anda" required />
                 </div>
                 <div class="mb-3">
                   <label for="email" class="form-label">Email</label>
-                  <input type="email" class="form-control" id="email" placeholder="nama@email.com" required />
+                  <input type="email" class="form-control" id="email" name="email" placeholder="nama@email.com" required />
                 </div>
                 <div class="mb-3">
                   <label for="message" class="form-label">Pesan</label>
-                  <textarea class="form-control" id="message" rows="4" placeholder="Tulis pesan Anda..." required></textarea>
+                  <textarea class="form-control" id="message" name="message" rows="4" placeholder="Tulis pesan Anda..." required></textarea>
                 </div>
                 <button type="submit" class="btn btn-celestial w-100">Kirim Pesan</button>
               </form>
