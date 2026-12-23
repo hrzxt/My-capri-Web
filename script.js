@@ -153,7 +153,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = "Mengirim...";
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Kirim Pesan";
+      }, 2000);
     }
+    showToast("Membuka konfirmasi pengiriman pesan...");
   });
 
   // Karakter Pendamping Capri (Diam di pojok kanan bawah)

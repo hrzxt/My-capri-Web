@@ -376,3 +376,30 @@ html {
     right: 36px;
   }
 }
+
+/* David & Lucy Sitting on Hero Profile Card */
+.duo-companion {
+  position: absolute;
+  top: -68px;
+  right: 24px;
+  width: 132px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.duo-companion img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 10px rgba(252, 227, 0, 0.25));
+  animation: buddyFloat 3.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@media (max-width: 576px) {
+  .duo-companion {
+    width: 108px;
+    top: -56px;
+    right: 16px;
+  }
+}
