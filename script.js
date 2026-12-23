@@ -246,37 +246,67 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Musik Latar (Play/Pause + Autoplay saat interaksi pertama)
+  // Musik Latar (Play/Pause + Floating Player UI + Autoplay saat interaksi pertama)
   const bgMusic = document.getElementById("bg-music");
   const musicToggle = document.getElementById("music-toggle");
   const musicIcon = document.getElementById("music-icon");
+  const musicPlayBtn = document.getElementById("music-play-btn");
+  const musicPlayIcon = document.getElementById("music-play-icon");
+  const musicStatus = document.getElementById("music-status");
+  const musicEq = document.getElementById("music-eq");
+  const musicVolume = document.getElementById("music-volume");
 
-  if (bgMusic && musicToggle && musicIcon) {
-    bgMusic.volume = 0.35;
+  if (bgMusic) {
+    bgMusic.volume = musicVolume ? parseFloat(musicVolume.value) : 0.35;
     let userPaused = false;
 
     const updateMusicUI = (playing) => {
-      musicIcon.className = playing ? "bi bi-music-note-beamed text-celestial-cyan" : "bi bi-volume-mute-fill";
+      if (musicIcon) {
+        musicIcon.className = playing ? "bi bi-music-note-beamed text-celestial-cyan" : "bi bi-volume-mute-fill";
+      }
+      if (musicPlayIcon) {
+        musicPlayIcon.className = playing ? "bi bi-pause-fill" : "bi bi-play-fill";
+      }
+      if (musicStatus) {
+        musicStatus.textContent = playing ? "Sedang diputar..." : "Dijeda";
+      }
+      if (musicEq) {
+        musicEq.classList.toggle("is-playing", playing);
+      }
     };
 
-    const tryPlay = () => {
-      if (userPaused || !bgMusic.paused) return;
-      bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
-    };
-
-    musicToggle.addEventListener("click", (e) => {
-      e.stopPropagation();
+    const togglePlay = () => {
       if (bgMusic.paused) {
         userPaused = false;
         bgMusic.play().then(() => updateMusicUI(true)).catch(() => {
-          showToast("File assets/music.mp3 belum tersedia.");
+          showToast("File assets/music.mp3 belum ditemukan.");
         });
       } else {
         userPaused = true;
         bgMusic.pause();
         updateMusicUI(false);
       }
+    };
+
+    musicToggle?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      togglePlay();
     });
+
+    musicPlayBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      togglePlay();
+    });
+
+    musicVolume?.addEventListener("input", (e) => {
+      e.stopPropagation();
+      bgMusic.volume = parseFloat(e.target.value);
+    });
+
+    const tryPlay = () => {
+      if (userPaused || !bgMusic.paused) return;
+      bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
+    };
 
     const startOnFirstInteract = () => {
       tryPlay();
