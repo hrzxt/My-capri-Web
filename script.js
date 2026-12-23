@@ -245,4 +245,45 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
+
+  // Musik Latar (Play/Pause + Autoplay saat interaksi pertama)
+  const bgMusic = document.getElementById("bg-music");
+  const musicToggle = document.getElementById("music-toggle");
+  const musicIcon = document.getElementById("music-icon");
+
+  if (bgMusic && musicToggle && musicIcon) {
+    bgMusic.volume = 0.35;
+    let userPaused = false;
+
+    const updateMusicUI = (playing) => {
+      musicIcon.className = playing ? "bi bi-music-note-beamed text-celestial-cyan" : "bi bi-volume-mute-fill";
+    };
+
+    const tryPlay = () => {
+      if (userPaused || !bgMusic.paused) return;
+      bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
+    };
+
+    musicToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (bgMusic.paused) {
+        userPaused = false;
+        bgMusic.play().then(() => updateMusicUI(true)).catch(() => {
+          showToast("File assets/music.mp3 belum tersedia.");
+        });
+      } else {
+        userPaused = true;
+        bgMusic.pause();
+        updateMusicUI(false);
+      }
+    });
+
+    const startOnFirstInteract = () => {
+      tryPlay();
+      document.removeEventListener("click", startOnFirstInteract);
+      document.removeEventListener("keydown", startOnFirstInteract);
+    };
+    document.addEventListener("click", startOnFirstInteract);
+    document.addEventListener("keydown", startOnFirstInteract);
+  }
 });
