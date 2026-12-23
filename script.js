@@ -209,7 +209,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return "Layanan meliputi pembuatan Landing Page, Company Profile, Web App & Dashboard responsif (HTML, CSS, Bootstrap 5, JS), serta Roblox Development.";
       }
       if (text.includes("kontak") || text.includes("hubungi") || text.includes("email") || text.includes("wa") || text.includes("discord") || text.includes("ig") || text.includes("instagram")) {
-        return "Anda bisa menghubungi Haikal via email haikalarifin.hardcore@gmail.com, Instagram @kal_wz, Discord, atau langsung isi formulir di bagian Kontak.";
+        return "Anda bisa menghubungi Haikal via email haikalarifin.hardcore@gmail.com, Instagram @kall_wz, Discord, atau langsung isi formulir di bagian Kontak.";
       }
       if (text.includes("proyek") || text.includes("portfolio") || text.includes("hasil")) {
         return "Beberapa karya pilihan di halaman ini antara lain TaskFlow (Web App), Roblox Development (Game & Scripting), dan FinTrack (UI/UX).";
