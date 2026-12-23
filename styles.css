@@ -1,0 +1,378 @@
+:root {
+  --cyber-bg: #07080f;
+  --cyber-surface: #0e111d;
+  --cyber-card: #131728;
+  --cyber-yellow: #fce300;
+  --cyber-yellow-soft: #ffea47;
+  --cyber-green: #00ff66;
+  --cyber-pink: #ff0055;
+  --cyber-cyan: #00e5ff;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+/* Dark Theme (Night City Edgerunners) */
+[data-bs-theme="dark"] body {
+  background-color: var(--cyber-bg);
+  color: #f3f5ff;
+}
+
+[data-bs-theme="dark"] .navbar.celestial-nav {
+  background: rgba(7, 8, 15, 0.9) !important;
+  backdrop-filter: blur(12px);
+  border-color: rgba(252, 227, 0, 0.28) !important;
+}
+
+[data-bs-theme="dark"] .celestial-section-alt {
+  background-color: rgba(14, 17, 29, 0.92) !important;
+  border-color: rgba(0, 255, 102, 0.18) !important;
+}
+
+[data-bs-theme="dark"] .card {
+  background: linear-gradient(155deg, rgba(19, 23, 40, 0.94), rgba(10, 12, 22, 0.96));
+  border-color: rgba(252, 227, 0, 0.24);
+  backdrop-filter: blur(8px);
+}
+
+[data-bs-theme="dark"] .card:hover {
+  border-color: var(--cyber-green);
+  box-shadow: 0 0 18px rgba(0, 255, 102, 0.14);
+}
+
+[data-bs-theme="dark"] .modal-content {
+  background: linear-gradient(160deg, #0d101c, #16192b);
+  border: 1px solid rgba(252, 227, 0, 0.4);
+}
+
+/* Light Theme (High-Contrast Cyber Daylight) */
+[data-bs-theme="light"] body {
+  background-color: #f8f7ed;
+  color: #0b0d17;
+}
+
+[data-bs-theme="light"] .navbar.celestial-nav {
+  background: rgba(252, 227, 0, 0.92) !important;
+  backdrop-filter: blur(12px);
+  border-color: rgba(11, 13, 23, 0.2) !important;
+}
+
+[data-bs-theme="light"] .celestial-section-alt {
+  background-color: #efedd8 !important;
+  border-color: rgba(11, 13, 23, 0.14) !important;
+}
+
+[data-bs-theme="light"] .card {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(11, 13, 23, 0.2);
+}
+
+/* Hero with Cyberpunk Yellow Sky & City Skyline */
+.celestial-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 75% 38%, rgba(252, 227, 0, 0.34) 0%, rgba(252, 227, 0, 0.12) 34%, transparent 62%),
+    radial-gradient(circle at 18% 80%, rgba(0, 255, 102, 0.16) 0%, transparent 45%),
+    linear-gradient(180deg, #1b1806 0%, #0d0f1a 55%, #07080f 100%);
+  color: #f7f8ff;
+  border-bottom: 2px solid rgba(252, 227, 0, 0.45);
+}
+
+[data-bs-theme="light"] .celestial-hero {
+  background:
+    radial-gradient(circle at 75% 38%, rgba(252, 227, 0, 0.65) 0%, rgba(255, 234, 71, 0.25) 42%, transparent 70%),
+    linear-gradient(180deg, #fff6a6 0%, #f8f7ed 100%);
+  color: #07080f;
+  border-bottom: 2px solid #07080f;
+}
+
+.celestial-hero .hero-bg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+[data-bs-theme="light"] .celestial-hero .hero-bg-svg {
+  opacity: 0.4;
+}
+
+.celestial-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Accents: Electric Yellow & Neon Green */
+.text-celestial-gold {
+  color: var(--cyber-yellow) !important;
+}
+
+[data-bs-theme="light"] .text-celestial-gold {
+  color: #a68b00 !important;
+}
+
+.text-celestial-cyan {
+  color: var(--cyber-green) !important;
+}
+
+[data-bs-theme="light"] .text-celestial-cyan {
+  color: #008f39 !important;
+}
+
+.badge-celestial {
+  background: rgba(252, 227, 0, 0.16);
+  border: 1px solid var(--cyber-yellow);
+  color: var(--cyber-yellow);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+}
+
+[data-bs-theme="light"] .badge-celestial {
+  background: #07080f;
+  border-color: #07080f;
+  color: var(--cyber-yellow);
+}
+
+.btn-celestial {
+  background: var(--cyber-yellow);
+  border: 1px solid var(--cyber-yellow-soft);
+  color: #07080f;
+  font-weight: 700;
+  box-shadow: 0 0 18px rgba(252, 227, 0, 0.35);
+}
+
+.btn-celestial:hover,
+.btn-celestial:focus {
+  background: var(--cyber-green);
+  border-color: var(--cyber-green);
+  color: #07080f;
+  box-shadow: 0 0 22px rgba(0, 255, 102, 0.5);
+}
+
+.btn-outline-celestial {
+  border: 1px solid rgba(0, 255, 102, 0.65);
+  color: var(--cyber-green);
+  background: rgba(7, 8, 15, 0.55);
+}
+
+.btn-outline-celestial:hover {
+  background: var(--cyber-green);
+  border-color: var(--cyber-green);
+  color: #07080f;
+}
+
+[data-bs-theme="light"] .btn-outline-celestial {
+  border-color: #07080f;
+  color: #07080f;
+  background: transparent;
+}
+
+[data-bs-theme="light"] .btn-outline-celestial:hover {
+  background: #07080f;
+  color: var(--cyber-yellow);
+}
+
+/* Cyber HUD Emblem & Avatar */
+.emblem-wrap {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emblem-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: slowSpin 24s linear infinite;
+}
+
+.avatar-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  background: radial-gradient(circle, #181c2e, #07080f);
+  border: 2px solid var(--cyber-yellow);
+  color: var(--cyber-yellow);
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 0 14px rgba(0, 255, 102, 0.45);
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.project-banner {
+  height: 150px;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-banner-1 {
+  background: linear-gradient(135deg, rgba(252, 227, 0, 0.22), rgba(13, 15, 26, 0.95));
+  color: var(--cyber-yellow);
+}
+
+.project-banner-2 {
+  background: linear-gradient(135deg, rgba(0, 255, 102, 0.22), rgba(13, 15, 26, 0.95));
+  color: var(--cyber-green);
+}
+
+.project-banner-3 {
+  background: linear-gradient(135deg, rgba(255, 0, 85, 0.24), rgba(13, 15, 26, 0.95));
+  color: #ff4d88;
+}
+
+/* Filter Pills */
+.nav-pills .nav-link {
+  color: var(--bs-body-color);
+  border: 1px solid transparent;
+}
+
+.nav-pills .nav-link.active {
+  background: var(--cyber-yellow);
+  border-color: var(--cyber-yellow);
+  color: #07080f;
+  font-weight: 600;
+}
+
+/* Capri Sitting on Profile Card */
+.buddy-companion {
+  position: absolute;
+  top: -78px;
+  right: 56px;
+  width: 78px;
+  z-index: 5;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.buddy-speech-tag {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--cyber-yellow);
+  color: #07080f;
+  box-shadow: 0 0 12px rgba(252, 227, 0, 0.5);
+  transition: opacity 0.2s ease;
+}
+
+/* Character Chat Widget */
+.buddy-chat {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: min(350px, calc(100vw - 24px));
+  z-index: 1090;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(252, 227, 0, 0.45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+}
+
+.buddy-chat-header {
+  background: linear-gradient(135deg, #0d0f1a, #1b1806);
+  color: #f7f8ff;
+  border-bottom: 1px solid rgba(252, 227, 0, 0.3);
+}
+
+.buddy-chat-messages {
+  height: 250px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: rgba(7, 8, 15, 0.96);
+}
+
+[data-bs-theme="light"] .buddy-chat-messages {
+  background: #f8f7ed;
+}
+
+.chat-bubble {
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.chat-bubble.bot {
+  align-self: flex-start;
+  background: rgba(19, 23, 40, 0.95);
+  border: 1px solid rgba(0, 255, 102, 0.35);
+  color: #eef5ff;
+}
+
+[data-bs-theme="light"] .chat-bubble.bot {
+  background: #ffffff;
+  border-color: rgba(11, 13, 23, 0.2);
+  color: #07080f;
+}
+
+.chat-bubble.user {
+  align-self: flex-end;
+  background: var(--cyber-yellow);
+  color: #07080f;
+  font-weight: 600;
+}
+
+.buddy-quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 14px;
+  border-top: 1px solid rgba(252, 227, 0, 0.2);
+  background: rgba(13, 15, 26, 0.92);
+}
+
+[data-bs-theme="light"] .buddy-quick-replies {
+  background: #efedd8;
+  border-top-color: rgba(11, 13, 23, 0.14);
+}
+
+.buddy-companion img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 10px rgba(0, 255, 102, 0.3));
+  animation: buddyFloat 2.8s ease-in-out infinite;
+  transform-origin: bottom center;
+  transition: filter 0.25s ease;
+}
+
+@keyframes buddyFloat {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-6px) rotate(1.5deg); }
+}
+
+@media (max-width: 576px) {
+  .buddy-companion {
+    width: 64px;
+    top: -64px;
+    right: 36px;
+  }
+}
